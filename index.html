@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Soumili ✨</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+  background: black;
+  color: white;
+  overflow: hidden;
+}
+
+/* ===== SCENE BASE ===== */
+.scene {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 2s ease;
+}
+
+.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ===== SCENE 1: NAME ===== */
+#scene1 {
+  background: radial-gradient(circle, #1a0012, #000);
+}
+
+#name {
+  font-size: 2.6em;
+  letter-spacing: 6px;
+  opacity: 0;
+}
+
+/* ===== SCENE 2: LINES ===== */
+#scene2 {
+  background: linear-gradient(180deg, #120012, #000);
+  flex-direction: column;
+  gap: 18px;
+  font-size: 1.25em;
+  text-align: center;
+}
+
+.line {
+  opacity: 0;
+}
+
+/* ===== SCENE 3: ENVELOPE ===== */
+#scene3 {
+  background: radial-gradient(circle at top, #240018, #000);
+}
+
+.envelope {
+  width: 320px;
+  height: 200px;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  border-radius: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 40px 120px rgba(0,0,0,0.6);
+  animation: breathe 4s infinite;
+}
+
+@keyframes breathe {
+  50% { transform: scale(1.04); }
+}
+
+/* ===== SCENE 4: CARD ===== */
+#scene4 {
+  perspective: 1600px;
+  background: radial-gradient(circle, #2a0018, #000);
+}
+
+.card {
+  width: 340px;
+  height: 480px;
+  transform-style: preserve-3d;
+  transition: transform 2.2s cubic-bezier(.25,.8,.25,1);
+}
+
+.card.open {
+  transform: rotateY(-180deg);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  backface-visibility: hidden;
+  box-shadow: 0 40px 140px rgba(0,0,0,0.7);
+}
+
+.front {
+  background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.6em;
+}
+
+.back {
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(24px);
+  transform: rotateY(180deg);
+  padding: 26px;
+  overflow-y: auto;
+}
+
+/* ===== NOTES ===== */
+.note {
+  opacity: 0;
+  transform: translateY(20px);
+  margin-bottom: 16px;
+  transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+/* ===== FINAL ===== */
+.final {
+  margin-top: 26px;
+  padding: 20px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+  color: #3a001f;
+  font-weight: bold;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 2s ease;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCENE 1 -->
+<div id="scene1" class="scene">
+  <div id="name">SOUMILI</div>
+</div>
+
+<!-- SCENE 2 -->
+<div id="scene2" class="scene hidden">
+  <div class="line">Some connections arrive quietly.</div>
+  <div class="line">They don’t demand anything.</div>
+  <div class="line">They simply stay.</div>
+</div>
+
+<!-- SCENE 3 -->
+<div id="scene3" class="scene hidden">
+  <div class="envelope">Tap to open 💌</div>
+</div>
+
+<!-- SCENE 4 -->
+<div id="scene4" class="scene hidden">
+  <div class="card" id="card">
+    <div class="face front">Soumili ✨</div>
+    <div class="face back">
+      <div class="note">You bring calm into moments without trying.</div>
+      <div class="note">You matter more than you realise.</div>
+      <div class="note">This bond is gentle — and real.</div>
+      <div class="note">Thank you for being exactly you.</div>
+
+      <div class="final" id="final">
+        Soumili,  
+        whatever tomorrow holds,  
+        this will always mean something 🌷
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MUSIC -->
+<audio id="music" preload="auto">
+  <source src="https://cdn.pixabay.com/audio/2022/11/03/audio_1c8a9a6b0c.mp3">
+</audio>
+
+<script>
+const scenes = document.querySelectorAll('.scene');
+const music = document.getElementById('music');
+const nameText = document.getElementById('name');
+const lines = document.querySelectorAll('.line');
+const envelope = document.querySelector('.envelope');
+const card = document.getElementById('card');
+const notes = document.querySelectorAll('.note');
+const final = document.getElementById('final');
+
+/* SCENE 1 TIMING */
+setTimeout(() => nameText.style.opacity = 1, 800);
+
+/* SCENE TRANSITIONS */
+setTimeout(() => {
+  scenes[0].classList.add('hidden');
+  scenes[1].classList.remove('hidden');
+}, 5000);
+
+/* TEXT SYNC WITH MUSIC (SCENE 2) */
+setTimeout(() => lines[0].style.opacity = 1, 5500);
+setTimeout(() => lines[1].style.opacity = 1, 8000);
+setTimeout(() => lines[2].style.opacity = 1, 11000);
+
+setTimeout(() => {
+  scenes[1].classList.add('hidden');
+  scenes[2].classList.remove('hidden');
+}, 15000);
+
+/* ENVELOPE TAP */
+envelope.onclick = () => {
+  scenes[2].classList.add('hidden');
+  scenes[3].classList.remove('hidden');
+
+  music.volume = 0;
+  music.play();
+
+  // smooth fade-in of music
+  let vol = 0;
+  const fade = setInterval(() => {
+    vol += 0.04;
+    music.volume = Math.min(vol, 1);
+    if (vol >= 1) clearInterval(fade);
+  }, 200);
+
+  setTimeout(() => card.classList.add('open'), 1200);
+
+  // notes synced to music phrases
+  notes.forEach((note, i) => {
+    setTimeout(() => {
+      note.style.opacity = 1;
+      note.style.transform = 'translateY(0)';
+    }, 3500 + i * 1800);
+  });
+
+  setTimeout(() => final.style.opacity = 1, 12000);
+};
+</script>
+
+</body>
+</html>
